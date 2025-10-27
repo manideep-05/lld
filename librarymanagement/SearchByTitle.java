@@ -1,0 +1,24 @@
+package librarymanagement;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+
+
+public class SearchByTitle implements SearchStrategy {
+
+    public List<Book> search(Collection<Book>books,String keyword){
+        List <Book> result = new ArrayList<>();
+
+        for(Book book : books){
+            if(book.getTitle().toLowerCase().contains(keyword.toLowerCase())){
+                result.add(book);
+            }
+        }
+
+
+        return result;
+    }
+    
+}
